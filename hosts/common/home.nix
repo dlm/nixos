@@ -63,6 +63,8 @@
       config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/claude/CLAUDE.md";
     "repos/dlm/CLAUDE.md".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/claude/orgs/dlm.md";
+    ".claude/skills/end-session".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/claude/skills/end-session";
   };
 
   xdg.configFile = {
