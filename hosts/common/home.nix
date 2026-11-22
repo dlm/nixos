@@ -57,6 +57,12 @@
     # so that we can launch our tool from anywhere
     ".local/bin/launch".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/bin/scripts/launch";
+    # Claude Code instructions cascade: user-wide, then per org, then per repo.
+    # Link only the file -- ~/.claude also holds Claude Code's own state.
+    ".claude/CLAUDE.md".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/claude/CLAUDE.md";
+    "repos/dlm/CLAUDE.md".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/claude/orgs/dlm.md";
   };
 
   xdg.configFile = {
