@@ -44,6 +44,17 @@ in
     # Required for swaylock to authenticate against PAM.
     security.pam.services.swaylock = { };
 
+    # swaylock only calls PAM on Enter, and by default pam_fprintd runs
+    # before pam_unix -- so a typed password sits unchecked until the
+    # fingerprint wait times out. Check the password first instead: a
+    # typed password unlocks immediately, and Enter on an empty field
+    # fails pam_unix and falls through to the fingerprint reader.
+    security.pam.services.swaylock.rules.auth.fprintd =
+      lib.mkIf config.security.pam.services.swaylock.fprintAuth
+        {
+          order = config.security.pam.services.swaylock.rules.auth.unix.order + 10;
+        };
+
     home-manager.users.${username} =
       { config, pkgs, ... }:
       {
