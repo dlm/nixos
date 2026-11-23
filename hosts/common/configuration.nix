@@ -67,6 +67,7 @@ in
   # Enable keyboard tools
   hardware.keyboard.zsa.enable = true;
   hardware.keyboard.laptop-remap.enable = true;
+  hardware.keyboard.voyager-remap.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
