@@ -63,8 +63,10 @@
       config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/claude/CLAUDE.md";
     "repos/dlm/CLAUDE.md".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/claude/orgs/dlm.md";
-    ".claude/skills/end-session".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/claude/skills/end-session";
+    # env/claude is a skills-directory plugin, so its skills load as /dlm:<name>
+    # and a new one needs only /reload-plugins, not a rebuild.
+    ".claude/skills/dlm".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/claude";
   };
 
   xdg.configFile = {
