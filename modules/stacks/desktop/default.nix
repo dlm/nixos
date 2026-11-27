@@ -56,6 +56,14 @@ in
     services.xserver.enable = true;
     services.xserver.desktopManager.xterm.enable = false;
 
+    # nixpkgs pins lightdm's minimum-vt to 1, so a session lands on the
+    # first free VT (e.g. tty2) -- where logind's autovt then starts a
+    # getty that reads every keystroke typed in the session. Start above
+    # the autovt range (tty1-6) instead. The later key in [LightDM] wins.
+    services.xserver.displayManager.lightdm.extraConfig = ''
+      minimum-vt = 7
+    '';
+
     # login screen: lightdm-slick-greeter instead of the default gtk greeter.
     # gtk-greeter's login box uses fixed pixel widths that don't flex for a
     # larger font (text got cut off at 16pt) -- slick-greeter's layout
