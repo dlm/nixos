@@ -38,6 +38,8 @@
     home.localConfig = {
       ghostty = "font-size = 12";
     };
+
+    home.mail.enable = true;
   };
 
   # Enable firmware updates (recommended for Framework laptops)
