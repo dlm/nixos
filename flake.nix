@@ -8,6 +8,8 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     muxwm.url = "github:dlm/muxwm";
     bivouac.url = "github:dlm/bivouac";
+    # pinned to match the Mac's Homebrew version; peers must run the same release
+    lan-mouse.url = "github:feschber/lan-mouse/v0.11.0";
     haplab.url = "path:./packages/haplab";
     wavebox = {
       url = "path:./packages/wavebox";
