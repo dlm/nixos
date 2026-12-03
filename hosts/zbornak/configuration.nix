@@ -16,17 +16,21 @@
   # Wayland only: X doesn't work well on this hardware
   stacks.desktop.niri.enable = true;
   stacks.desktop.defaultSession = "niri";
+  # The panel's right edge must meet the Dell's left edge exactly (1440 logical
+  # px); otherwise lan-mouse treats it as an outer edge and hands off to the Mac.
   stacks.desktop.niri.outputConfig = ''
-    // 2880x1920 @ 13" laptop panel (~257 ppi)
+    // 2880x1920 @ 13" laptop panel (~257 ppi), bottom-aligned left of the Dell
     output "eDP-1" {
         mode "2880x1920@120.000"
         scale 2
+        position x=0 y=768
     }
 
     // DELL U4025QW, 5120x2160 ultrawide (~140 ppi)
     output "DP-1" {
         mode "5120x2160@120.000"
         scale 1.25
+        position x=1440 y=0
     }
   '';
 
