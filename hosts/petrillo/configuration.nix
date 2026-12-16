@@ -13,6 +13,9 @@
   networking.hostName = "petrillo";
 
   stacks.desktop.i3.enable = true;
+
+  # a conventional desktop for friends borrowing the laptop
+  stacks.desktop.cinnamon.enable = true;
   services.autorandr.enable = true;
 
   services.biv.enable = true;

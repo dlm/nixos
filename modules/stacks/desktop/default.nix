@@ -12,6 +12,7 @@ let
   sessionNames = {
     i3 = "none+i3";
     niri = "niri";
+    cinnamon = "cinnamon";
   };
 in
 {
@@ -20,6 +21,7 @@ in
   imports = [
     ./i3.nix
     ./niri.nix
+    ./cinnamon.nix
   ];
 
   options.stacks.desktop = {
@@ -39,8 +41,8 @@ in
   config = lib.mkIf cfg.enable {
     assertions = [
       {
-        assertion = cfg.i3.enable || cfg.niri.enable;
-        message = "stacks.desktop is enabled without any session; enable stacks.desktop.i3 or stacks.desktop.niri.";
+        assertion = cfg.i3.enable || cfg.niri.enable || cfg.cinnamon.enable;
+        message = "stacks.desktop is enabled without any session; enable stacks.desktop.i3, stacks.desktop.niri or stacks.desktop.cinnamon.";
       }
       {
         assertion = cfg.defaultSession == null || cfg.${cfg.defaultSession}.enable;

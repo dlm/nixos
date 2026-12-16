@@ -17,7 +17,8 @@ repo links into place.
 - `modules/stacks/` — bigger system-level bundles, each behind
   `stacks.<name>.enable`. `desktop` is the shared base (login screen, file
   manager, ...) with each session under it (`stacks.desktop.i3`,
-  `stacks.desktop.niri`); `backup` is restic to nuc-0.
+  `stacks.desktop.niri`, `stacks.desktop.cinnamon`); `backup` is restic to
+  nuc-0.
 - `modules/system/` — smaller system modules.
 - `packages/` — local flakes for software I package myself (`haplab`,
   `wavebox`).
