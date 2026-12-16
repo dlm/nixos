@@ -48,6 +48,15 @@
   # Enable firmware updates (recommended for Framework laptops)
   services.fwupd.enable = true;
 
+  # Suspend at 5% battery and keep charge history. Suspend is "risky" because
+  # it still drains the battery, but it buys a few hours to plug in.
+  services.upower = {
+    enable = true;
+    criticalPowerAction = "Suspend";
+    allowRiskyCriticalPowerAction = true;
+    percentageAction = 5;
+  };
+
   # backups
   stacks.backup = {
     enable = true;
