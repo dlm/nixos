@@ -76,6 +76,7 @@ in
         home.niri.enable = true;
         home.waybar.enable = true;
         home.fuzzel.enable = true;
+        home.wlr-which-key.enable = true;
         home.mako.enable = true;
         programs.swaylock = {
           enable = true;
