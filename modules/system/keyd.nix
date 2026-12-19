@@ -27,6 +27,9 @@ in
       };
     })
 
+    # The Voyager's layout itself lives in Oryx, not in this repo:
+    # https://configure.zsa.io/voyager/layouts/LzRPy/latest/0
+    # Compile and download it there, then flash the .bin with Keymapp.
     (lib.mkIf cfg.voyager-remap.enable {
       services.keyd = {
         enable = true;
