@@ -64,6 +64,7 @@ in
           playerctl
           swaybg
           wdisplays # wayland equivalent of arandr
+          wl-clipboard # wl-copy / wl-paste
 
           # Wrapper so the (plain, nix-free) env/niri/config.kdl can spawn this
           # by bare name -- polkit_gnome's agent binary lives under libexec,
