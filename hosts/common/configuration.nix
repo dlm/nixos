@@ -13,6 +13,7 @@ in
     inputs.home-manager.nixosModules.default
     ../../modules/stacks/desktop
     ../../modules/stacks/backup
+    ../../modules/stacks/battery
     ../../modules/system/keyd.nix
   ];
 

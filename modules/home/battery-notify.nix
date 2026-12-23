@@ -6,8 +6,8 @@
 }:
 let
   # Watch upower's DisplayDevice and pop a critical notification when its
-  # WarningLevel reaches Low (3), i.e. upower's percentageLow (10% by default).
-  # upower owns the thresholds, so nothing here duplicates them. Each D-Bus
+  # WarningLevel reaches Low (3), i.e. its PercentageLow, which stacks.battery
+  # sets. upower owns the thresholds, so nothing here duplicates them. Each D-Bus
   # signal only triggers a fresh read of WarningLevel, so we never parse
   # gdbus's output format. WarningLevel drops back to None (1) on AC, which
   # closes the notification; a new discharge can then notify again.
