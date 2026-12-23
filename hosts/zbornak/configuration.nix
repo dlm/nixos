@@ -43,6 +43,8 @@
       ghostty = "font-size = 12";
     };
     home.lan-mouse.enable = true;
+    # Pairs with services.upower below: notify at 10%, suspend at 5%.
+    home.battery-notify.enable = true;
   };
 
   # Enable firmware updates (recommended for Framework laptops)
@@ -54,6 +56,10 @@
     enable = true;
     criticalPowerAction = "Suspend";
     allowRiskyCriticalPowerAction = true;
+    # upower silently falls back to its defaults (20/5/2) unless these are
+    # strictly descending and all below 100.
+    percentageLow = 10;
+    percentageCritical = 7;
     percentageAction = 5;
   };
 
