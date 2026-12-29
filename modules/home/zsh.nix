@@ -15,8 +15,7 @@
   config = lib.mkIf config.home.zsh.enable {
     home.file.".zshrc".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/zsh/zshrc.local";
-    xdg.configFile."zsh".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/zsh";
+    xdg.configFile."zsh".source = config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/zsh";
 
     # tools the zshrc initialises
     programs.direnv.enable = true;
