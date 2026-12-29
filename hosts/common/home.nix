@@ -35,6 +35,7 @@
     # standards
     fzf
     tmux
+    python3
 
     # nice to haves
     gnumake

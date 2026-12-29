@@ -177,7 +177,6 @@ in
     pkgs.wget
     pkgs.fd
 
-    pkgs.python3
     pkgs.kitty
   ];
 
