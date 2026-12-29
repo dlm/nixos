@@ -176,12 +176,8 @@ in
     pkgs.unzip
     pkgs.wget
     pkgs.fd
-    pkgs.harper
 
-    pkgs.gcc
     pkgs.python3
-    pkgs.nixfmt-rfc-style
-    pkgs.nixd
     pkgs.ghostty
     pkgs.kitty
   ];
