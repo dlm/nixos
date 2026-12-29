@@ -178,7 +178,6 @@ in
     pkgs.fd
 
     pkgs.python3
-    pkgs.ghostty
     pkgs.kitty
   ];
 

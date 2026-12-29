@@ -39,9 +39,6 @@
   services.xserver.dpi = 144;
 
   home-manager.users.dave = {
-    home.localConfig = {
-      ghostty = "font-size = 12";
-    };
     home.lan-mouse.enable = true;
   };
 

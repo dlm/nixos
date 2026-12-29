@@ -72,7 +72,6 @@
   xdg.configFile = {
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/nvim";
     "tmux".source = config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/tmux";
-    "ghostty".source = config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/ghostty";
     "kitty".source = config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/kitty";
     "git".source = config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/git";
     "direnv/direnv.toml".source =

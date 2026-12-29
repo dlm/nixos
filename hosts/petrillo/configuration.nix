@@ -23,7 +23,6 @@
 
   home-manager.users.dave = {
     home.localConfig = {
-      ghostty = "font-size = 10";
       kitty = "font_size 10.0";
     };
 

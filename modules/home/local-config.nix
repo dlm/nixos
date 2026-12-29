@@ -5,7 +5,7 @@
     default = { };
     description = ''
       Host-specific "local" config snippets for apps whose main config is an
-      out-of-store symlink into the env repo (e.g. kitty, ghostty). Keyed by
+      out-of-store symlink into the env repo (e.g. kitty). Keyed by
       app name; each value is written to `~/.config/<name>-local.conf`.
 
       This deliberately lands *outside* the app's symlinked config directory
@@ -15,12 +15,11 @@
       does when `~/.config/kitty` is itself a symlink out to the env repo.
 
       The app's own config is expected to pull this in by absolute path
-      (kitty: `include`, ghostty: `config-file`), same idea as how niri's
+      (kitty: `include`), same idea as how niri's
       `stacks.desktop.niri.outputConfig` gets pulled into env/niri/config.kdl.
     '';
     example = {
       kitty = "font_size 12.0";
-      ghostty = "font-size = 12";
     };
   };
 
