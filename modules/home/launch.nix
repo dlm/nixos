@@ -17,5 +17,9 @@
       kitty # terminal
       google-chrome # webapp
     ];
+
+    services.flatpak.packages = [
+      "app.zen_browser.zen" # browser, not in nixpkgs
+    ];
   };
 }

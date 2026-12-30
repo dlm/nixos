@@ -165,20 +165,8 @@
   xdg.portal.enable = true;
   xdg.portal.config.common.default = "*";
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  # the apps themselves are per-user installs, from home-manager modules
   services.flatpak.enable = true;
-  services.flatpak.packages = [
-    {
-      appId = "com.brave.Browser";
-      origin = "flathub";
-    }
-    "com.obsproject.Studio"
-    "org.zulip.Zulip"
-    "md.obsidian.Obsidian"
-    "app.zen_browser.zen"
-    "org.telegram.desktop"
-    "com.discordapp.Discord"
-    "org.signal.Signal"
-  ];
 
   # setup podman
   virtualisation.podman = {

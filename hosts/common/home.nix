@@ -7,6 +7,7 @@
 {
   imports = [
     inputs.key-safe.homeManagerModules.secrets
+    inputs.nix-flatpak.homeManagerModules.nix-flatpak
     ../../modules/home
   ];
 
