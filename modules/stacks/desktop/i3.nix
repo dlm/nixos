@@ -37,6 +37,8 @@ in
 
       # clipboad manager
       services.clipmenu.enable = true;
+      # keep it out of a niri session on the same machine
+      systemd.user.services.clipmenu.Unit.ConditionEnvironment = "!WAYLAND_DISPLAY";
 
       # Base packages for the i3 session
       home.packages = with pkgs; [

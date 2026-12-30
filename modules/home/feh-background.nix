@@ -21,6 +21,8 @@
       Unit = {
         Description = "Set desktop background with feh";
         After = [ "graphical-session.target" ];
+        # X only; swaybg sets the wallpaper under niri
+        ConditionEnvironment = "!WAYLAND_DISPLAY";
       };
       Service = {
         Type = "oneshot";
