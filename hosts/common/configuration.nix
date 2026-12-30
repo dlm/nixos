@@ -5,9 +5,6 @@
   inputs,
   ...
 }:
-let
-  wavebox = inputs.wavebox.packages.${pkgs.stdenv.hostPlatform.system}.default;
-in
 {
   imports = [
     inputs.home-manager.nixosModules.default
@@ -67,6 +64,13 @@ in
 
   # Enable keyboard tools
   hardware.keyboard.zsa.enable = true;
+
+  # Only what goes with system config here; user tools live in home modules.
+  environment.systemPackages = [
+    pkgs.vim # recovery editor for when nvim is broken
+    pkgs.keymapp # flashes the Voyager; needs the zsa udev rules above
+    pkgs.distrobox # runs on the podman/docker setup below
+  ];
   hardware.keyboard.laptop-remap.enable = true;
   hardware.keyboard.voyager-remap.enable = true;
 
@@ -151,34 +155,11 @@ in
   # Enable dconf (needed for GTK settings/dark mode under non-GNOME sessions)
   programs.dconf.enable = true;
 
-  # Install firefox.
-  programs.firefox.enable = true;
-
   # Install zsh
   programs.zsh.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
-
-  environment.systemPackages = [
-    pkgs.pavucontrol
-    pkgs.alsa-utils
-
-    pkgs.keymapp
-
-    pkgs.vim
-    pkgs.google-chrome
-    pkgs.distrobox
-    pkgs.slack
-
-    wavebox
-
-    pkgs.unzip
-    pkgs.wget
-    pkgs.fd
-
-    pkgs.kitty
-  ];
 
   # setup flatpak
   xdg.portal.enable = true;

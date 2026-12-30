@@ -19,18 +19,12 @@
   home.nushell.enable = true;
   home.zsh.enable = true;
   home.neovim.enable = true;
-  home.toybox.enable = true;
+  home.shellTools.enable = true;
+  home.launch.enable = true;
+  home.desktopApps.enable = true;
   home.git.enable = true;
   home.ai.enable = true;
   home.zathura.enable = true;
-
-  home.packages = with pkgs; [
-    # standards
-    fzf
-    tmux
-    python3
-    jq
-  ];
 
   # Here we use mkOutofStoreSymlink so that we don't have to
   # rerun home manager on every config update
