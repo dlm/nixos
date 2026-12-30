@@ -1,4 +1,9 @@
-{ lib, config, ... }:
+{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 let
   cfg = config.hardware.keyboard;
 in
@@ -6,8 +11,8 @@ in
   options.hardware.keyboard.laptop-remap.enable =
     lib.mkEnableOption "keyd-based keyboard remapping for the built-in laptop keyboard (alt/meta swap, caps tap-hold)";
 
-  options.hardware.keyboard.voyager-remap.enable =
-    lib.mkEnableOption "keyd-based shift+backspace -> delete on the ZSA Voyager (Oryx can't express it)";
+  options.hardware.keyboard.voyager.enable =
+    lib.mkEnableOption "the ZSA Voyager: flashing with Keymapp, plus a keyd remap Oryx can't express";
 
   config = lib.mkMerge [
     (lib.mkIf cfg.laptop-remap.enable {
@@ -30,7 +35,12 @@ in
     # The Voyager's layout itself lives in Oryx, not in this repo:
     # https://configure.zsa.io/voyager/layouts/LzRPy/latest/0
     # Compile and download it there, then flash the .bin with Keymapp.
-    (lib.mkIf cfg.voyager-remap.enable {
+    (lib.mkIf cfg.voyager.enable {
+      # udev rules so Keymapp can reach the board without root
+      hardware.keyboard.zsa.enable = true;
+      environment.systemPackages = [ pkgs.keymapp ];
+
+      # shift+backspace -> delete
       services.keyd = {
         enable = true;
         keyboards.voyager = {

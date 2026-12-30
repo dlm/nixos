@@ -11,7 +11,7 @@
     ../../modules/stacks/desktop
     ../../modules/stacks/backup
     ../../modules/stacks/battery
-    ../../modules/system/keyd.nix
+    ../../modules/system/keyboard.nix
   ];
 
   # Make username available to all modules
@@ -63,16 +63,14 @@
   };
 
   # Enable keyboard tools
-  hardware.keyboard.zsa.enable = true;
+  hardware.keyboard.laptop-remap.enable = true;
+  hardware.keyboard.voyager.enable = true;
 
   # Only what goes with system config here; user tools live in home modules.
   environment.systemPackages = [
     pkgs.vim # recovery editor for when nvim is broken
-    pkgs.keymapp # flashes the Voyager; needs the zsa udev rules above
     pkgs.distrobox # runs on the podman/docker setup below
   ];
-  hardware.keyboard.laptop-remap.enable = true;
-  hardware.keyboard.voyager-remap.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
