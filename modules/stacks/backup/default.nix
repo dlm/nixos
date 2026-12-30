@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   username,
   ...
 }:
@@ -49,6 +50,9 @@ in
         ${cfg.passwordSecret} = { };
         ${cfg.sshKeySecret} = { };
       };
+
+      # the CLI, for browsing snapshots and restoring by hand
+      home.packages = [ pkgs.restic ];
 
       # set the nushell environment variables so that we do not need to
       # constantly tell restic the auth data

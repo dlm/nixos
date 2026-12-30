@@ -24,27 +24,17 @@
   home.ai.enable = true;
 
   home.packages = with pkgs; [
-    home-manager
-
     # key management
     sops
-
-    # backup
-    restic
 
     # standards
     fzf
     tmux
     python3
+    jq
 
     # nice to haves
-    gnumake
     zathura
-    taskwarrior3
-
-    # would like to move away from in favor of nushell
-    jq
-    httpie
   ];
 
   # Here we use mkOutofStoreSymlink so that we don't have to
@@ -52,10 +42,8 @@
   home.file = {
     "bin/scripts/".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/bin/scripts";
-    # our launch script acts as a wrapper for the various tools we use across
-    # many projects.  We put that in a "well known" location so that we can
-    # link the launch script to a "well known" location
-    # so that we can launch our tool from anywhere
+    # launch wraps the tools we use across projects; linking it onto the
+    # PATH lets it run from anywhere
     ".local/bin/launch".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/bin/scripts/launch";
     # Claude Code instructions cascade: user-wide, then per org, then per repo.
@@ -85,22 +73,6 @@
     source ${config.home.envRepoPath}/nushell/config.nu
   '';
 
-  # Home Manager can also manage your environment variables through
-  # 'home.sessionVariables'. These will be explicitly sourced when using a
-  # shell provided by Home Manager. If you don't want to manage your shell
-  # through Home Manager then you have to manually source 'hm-session-vars.sh'
-  # located at either
-  #
-  #  ~/.nix-profile/etc/profile.d/hm-session-vars.sh
-  #
-  # or
-  #
-  #  ~/.local/state/nix/profiles/profile/etc/profile.d/hm-session-vars.sh
-  #
-  # or
-  #
-  #  /etc/profiles/per-user/dave/etc/profile.d/hm-session-vars.sh
-  #
   # Dark mode for GTK3/4 apps and libadwaita (also used by XDG portal for flatpak apps)
   # Catppuccin theme so GTK apps (nm-applet, blueman-manager, etc.) match the
   # frappe palette used in waybar/kitty/rofi/etc.
@@ -168,8 +140,4 @@
       };
     };
   };
-
-  # Let Home Manager install and manage itself.
-  programs.home-manager.enable = true;
-
 }
