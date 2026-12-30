@@ -19,6 +19,7 @@ in
       ai-tools.gemini-cli
       ai-tools.claude-code
       ai-tools.codex
+      ai-tools.pi
 
       haplab.td
     ];
