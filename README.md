@@ -23,6 +23,30 @@ repo links into place.
 - `packages/` — local flakes for software I package myself (`haplab`,
   `wavebox`).
 
+## Where a package goes
+
+A feature gets first claim on its dependencies. Only what's left over goes in
+a general list.
+
+1. **A feature needs it.** It goes in that feature's module, next to the
+   config that needs it. The neovim module installs nixd, nixfmt and gcc, the
+   backup stack installs restic, and `launch` installs the apps env's launch
+   script opens. key-safe's own module brings sops.
+2. **It's a command-line tool I use outside of projects.** It goes in
+   `modules/home/shell-tools.nix`.
+3. **It's a windowed app nothing depends on.** It goes in
+   `modules/home/desktop-apps.nix`.
+4. **It only makes sense system-wide.** It goes in `environment.systemPackages`
+   in `hosts/common/configuration.nix`, with a comment saying why. That list
+   should stay short.
+
+Project dev tools (go, gopls, linters, ...) don't go here at all. Each project
+brings its own in its flake's devShell.
+
+Prefer nixpkgs. Use a flatpak, through nix-flatpak's Home Manager module, only
+when nixpkgs has no package or when the app refuses to run once it falls
+behind upstream (Discord does).
+
 Rebuild with:
 
 ```bash
