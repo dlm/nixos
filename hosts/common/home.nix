@@ -22,6 +22,7 @@
   home.toybox.enable = true;
   home.git.enable = true;
   home.ai.enable = true;
+  home.zathura.enable = true;
 
   home.packages = with pkgs; [
     # standards
@@ -29,9 +30,6 @@
     tmux
     python3
     jq
-
-    # nice to haves
-    zathura
   ];
 
   # Here we use mkOutofStoreSymlink so that we don't have to
