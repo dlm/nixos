@@ -132,11 +132,11 @@
         "sops-nix": "sops-nix"
       },
       "locked": {
-        "lastModified": 1796078426,
-        "narHash": "sha256-q1OzQ4IbvEhR77yKuXjurWDaokmjIO6z1RoiMS/2N2Q=",
+        "lastModified": 1798590367,
+        "narHash": "sha256-b2TSTATFm0clXNOaXqEZLvBnTO6ozJVZH0lK6JllU6Q=",
         "ref": "refs/heads/main",
-        "rev": "30db5c404fa1447ef93d807021af38edd8c00bb8",
-        "revCount": 36,
+        "rev": "4335c54bbb51aae876a544602541e2c982742e40",
+        "revCount": 39,
         "type": "git",
         "url": "ssh://git@github.com/dlm/key-safe.git"
       },

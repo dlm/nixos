@@ -24,9 +24,6 @@
   home.ai.enable = true;
 
   home.packages = with pkgs; [
-    # key management
-    sops
-
     # standards
     fzf
     tmux
@@ -65,8 +62,6 @@
     "git".source = config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/git";
     "direnv/direnv.toml".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/direnv/direnv.toml";
-    "direnv/direnvrc".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/direnv/direnvrc";
   };
 
   programs.nushell.extraConfig = ''
