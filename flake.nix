@@ -8,6 +8,11 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     muxwm.url = "github:dlm/muxwm";
     bivouac.url = "github:dlm/bivouac";
+    # pinned to a release; to upgrade, change the tag and run `nix flake update pyrepos`
+    pyrepos = {
+      url = "github:dlm/pyrepos/v0.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # pinned to match the Mac's GitHub release build; peers must run the same release
     lan-mouse.url = "github:feschber/lan-mouse/v0.11.0";
     haplab.url = "path:./packages/haplab";
