@@ -24,6 +24,7 @@
   home.launch.enable = true;
   home.desktopApps.enable = true;
   home.git.enable = true;
+  home.jj.enable = true;
   home.ai.enable = true;
   home.zathura.enable = true;
 
@@ -53,6 +54,9 @@
     "tmux".source = config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/tmux";
     "kitty".source = config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/kitty";
     "git".source = config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/git";
+    # Link only the file -- ~/.config/jj also holds jj's per-repo state.
+    "jj/config.toml".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/jj/config.toml";
     "direnv/direnv.toml".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.envRepoPath}/direnv/direnv.toml";
   };
