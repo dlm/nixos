@@ -392,16 +392,16 @@
         "nixpkgs-old": "nixpkgs-old"
       },
       "locked": {
-        "lastModified": 1798687444,
-        "narHash": "sha256-P7cOjcR43Fj7FiIjAAR9N0uBxrC7KqLRAFu6FO+dCD8=",
+        "lastModified": 1798743308,
+        "narHash": "sha256-csPi/w900x28uoZShOgNTX8AWWBTMA/iE1oiKXT9KR0=",
         "owner": "dlm",
         "repo": "pyrepos",
-        "rev": "a295c3a04eee905359a43d189935aa6ff3270ade",
+        "rev": "8ee6474979efec85b0c26749066d1f3208a1d297",
         "type": "github"
       },
       "original": {
         "owner": "dlm",
-        "ref": "v0.1.0",
+        "ref": "v0.2.0",
         "repo": "pyrepos",
         "type": "github"
       }

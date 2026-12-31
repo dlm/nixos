@@ -10,7 +10,7 @@
     bivouac.url = "github:dlm/bivouac";
     # pinned to a release; to upgrade, change the tag and run `nix flake update pyrepos`
     pyrepos = {
-      url = "github:dlm/pyrepos/v0.1.0";
+      url = "github:dlm/pyrepos/v0.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # pinned to match the Mac's GitHub release build; peers must run the same release
